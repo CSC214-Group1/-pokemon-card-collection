@@ -42,7 +42,7 @@ public class CardCollection implements Collection {
     // e.g., can change/set attributes of cards
     public void updateCard(Card card, Card newCard) {
         for (int i = 0; i < cards.size(); i++) {
-            if (cards.get(i).getId() == card.getId()) { // finding specific card
+            if (cards.get(i).getName().equals(newCard.getName())) {
                 // updating name, type, condition, cost, rarity, and stats
                 cards.get(i).setName(newCard.getName());
                 cards.get(i).setType(newCard.getType());

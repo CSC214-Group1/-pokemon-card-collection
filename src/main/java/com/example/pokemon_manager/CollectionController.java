@@ -138,7 +138,7 @@ public class CollectionController {
 
         StringBuilder typeText = new StringBuilder();
         for (int i = 0; i < pokeTypes.length; i++) {
-            typeText.append(pokeTypes[i]).append("   ");
+            typeText.append(pokeTypes[i]);
         }
         Label types = new Label(typeText.toString());
         types.getStyleClass().add("type-label");
@@ -207,6 +207,8 @@ public class CollectionController {
 
         String selection = getUserSelection("Collections", "Select Collection", collections);
         MainApplication.user.deleteCollection(selection);
+
+        // re-load page
     }
 
     @FXML
@@ -274,7 +276,35 @@ public class CollectionController {
     }
 
     @FXML
-    protected void onUpdateCardBtnClick() {
+    protected void onUpdateCardBtnClick() throws IOException {
+        // Getting cards
+        CardCollection collection = MainApplication.user.getCollection(MainApplication.user.getCurrentCollection());
+        ArrayList<Card> cards = collection.getCards();
 
+        // Prompting for name of card to delete
+        ArrayList<String> cardNames = new ArrayList<>();
+        for (int i = 0; i < cards.size(); i++)
+            cardNames.add(cards.get(i).getName());
+
+        String cardName = getUserSelection("Delete Card", "Select Card", cardNames);
+
+        // get user selection for new values
+        Card newCard = getCardInput("Update Card", cardName);
+        
+        // Update card
+        for (int i = 0; i < cards.size(); i++) {
+            if (cards.get(i).getName().equals(cardName)) {
+                collection.updateCard(cards.get(i), newCard);
+            }
+        }
+
+        // reloads collection.fxml with newly added card in collection
+        pokemonCardContainer.getChildren().clear();
+        cards = collection.getCards();
+        for (int i = 0; i < cards.size(); i++) { // adding nodes for each card
+            pokemonCardContainer.getChildren().add(displayCard(
+                    cards.get(i).getName(), cards.get(i).getType(), cards.get(i).getStats()
+            ));
+        }
     }
 }
