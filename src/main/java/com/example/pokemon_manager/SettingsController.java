@@ -5,12 +5,10 @@ import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceDialog;
-import javafx.scene.control.ComboBox;
 
 import java.io.IOException;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.net.URL;
+import java.util.*;
 
 public class SettingsController {
     @FXML
@@ -32,10 +30,7 @@ public class SettingsController {
 
     @FXML
     private void initialize() {
-        themeChoice.getItems().setAll(themes.keySet());
-        themeChoice.setValue(MainApplication.getSelectedTheme());
-
-        // if user has selected a collection, the button will relflect
+        // if user has selected a collection, the button will reflect
         if (MainApplication.user.isHasSelectedCollection())
             selectCollectionBtn.setText(MainApplication.user.getCurrentCollection() + " *");
     }
@@ -51,13 +46,11 @@ public class SettingsController {
         MainApplication.loadNewScene(event, "collection.fxml"); // loads initial
     }
 
-    private ComboBox<String> themeChoice = new ComboBox<>();
-
-    private final Map<String, String> themes = Map.of(
-            "Dark", "themes/dark.css",
-            "Light", "themes/light.css",
-            "Brian", "themes/brian.css"
-    );
+    private Map<String, String> themes = new HashMap<>(){{
+        put("Dark", "themes/dark.css");
+        put("Light", "themes/light.css");
+        put("Brian", "themes/brian.css");
+    }};
 
 
     @FXML
@@ -66,20 +59,21 @@ public class SettingsController {
     }
 
     @FXML
-    private void onThemeChanged(ActionEvent event) {
-        String theme = themeChoice.getValue();
-        String cssPath = themes.get(theme);
+    protected void onThemeChangeBtnClick(ActionEvent event) throws IOException {
+        List<String> choices = new ArrayList<>(){{
+            add("Dark");
+            add("Light");
+            add("Brian");
+        }};
 
-        if (cssPath == null) {
-            return;
-        }
+        // Getting choice from user
+        String themeChoice = getUserSelection("Change Theme", "Select a theme", choices);
+        String cssPath = themes.get(themeChoice);
 
-        MainApplication.setSelectedTheme(theme);
-
-        var stylesheet = getClass().getResource(cssPath);
-        if (stylesheet == null) {
-            throw new IllegalStateException("Stylesheet not found: " + cssPath);
-        }
+        // Changing theme
+        MainApplication.setSelectedTheme(themeChoice);
+        URL stylesheet = getClass().getResource(cssPath);
+        if (stylesheet == null) throw new IllegalStateException(cssPath);
 
         Node source = (Node) event.getSource();
         source.getScene().getRoot()
