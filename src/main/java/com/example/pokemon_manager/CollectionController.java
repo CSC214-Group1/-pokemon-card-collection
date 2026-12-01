@@ -24,6 +24,9 @@ public class CollectionController {
     @FXML
     private Button selectCollectionBtn;
 
+    @FXML
+    private Button sortByBtn;
+
     protected String getUserInput(String name, String prompt) {
         TextInputDialog dialog = new TextInputDialog();
 
@@ -253,8 +256,30 @@ public class CollectionController {
     }
 
     @FXML
-    protected void onSortCardBtnClick() {
-        // use sort() in cardCollection.java
+    protected void onSortCardBtnClick() throws IOException {
+        ArrayList<String> sortOptions = new ArrayList<>();
+        sortOptions.add("name");
+        sortOptions.add("rarity");
+        sortOptions.add("cost");
+        sortOptions.add("favorites");
+        sortOptions.add("date");
+        sortOptions.add("type");
+
+        // Using sort() from cardCollection.java
+        String sortSelection = getUserSelection("Sort Cards", "Select sort option", sortOptions);
+        sortByBtn.setText("Sort By [" + sortSelection + "]");
+        String currentCollection = MainApplication.user.getCurrentCollection();
+        CardCollection collection = MainApplication.user.getCollection(currentCollection);
+        collection.sort(sortSelection);
+
+        // Re-loading cards to reflect changes
+        pokemonCardContainer.getChildren().clear();
+        ArrayList<Card> cards = collection.getCards();
+        for (int i = 0; i < cards.size(); i++) { // adding nodes for each card
+            pokemonCardContainer.getChildren().add(displayCard(
+                    cards.get(i).getName(), cards.get(i).getType(), cards.get(i).getStats()
+            ));
+        }
     }
 
     @FXML
