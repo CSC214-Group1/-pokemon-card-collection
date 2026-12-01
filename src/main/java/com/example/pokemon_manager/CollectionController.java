@@ -27,6 +27,9 @@ public class CollectionController {
     @FXML
     private Button sortByBtn;
 
+    @FXML
+    private Label totalCollectionValue;
+
     protected String getUserInput(String name, String prompt) {
         TextInputDialog dialog = new TextInputDialog();
 
@@ -170,6 +173,8 @@ public class CollectionController {
         // if user has selected a collection, the button will show this
         if (MainApplication.user.isHasSelectedCollection())
             selectCollectionBtn.setText(MainApplication.user.getCurrentCollection() + " *");
+
+        totalCollectionValue.setText("00");
     }
 
     @FXML
@@ -181,6 +186,7 @@ public class CollectionController {
         MainApplication.user.setHasSelectedCollection(true);
 
         // reloads collection.fxml with collection details
+        totalCollectionValue.setText(String.format("%.0f", collection.getTotalValue()));
         pokemonCardContainer.getChildren().clear();
         ArrayList<Card> cards = collection.getCards();
         for (int i = 0; i < cards.size(); i++) { // adding nodes for each card
@@ -213,6 +219,7 @@ public class CollectionController {
 
         // re-load page
         selectCollectionBtn.setText("Select Collection");
+        totalCollectionValue.setText("00");
         pokemonCardContainer.getChildren().clear();
     }
 
@@ -240,6 +247,7 @@ public class CollectionController {
         CardCollection collection = MainApplication.user.getCollection(currentCollection);
         selectCollectionBtn.setText(MainApplication.user.getCurrentCollection() + " *");
 
+        totalCollectionValue.setText(String.format("%.0f", collection.getTotalValue()));
         pokemonCardContainer.getChildren().clear();
         ArrayList<Card> cards = collection.getCards();
         for (int i = 0; i < cards.size(); i++) { // adding nodes for each card
@@ -273,6 +281,7 @@ public class CollectionController {
         collection.sort(sortSelection);
 
         // Re-loading cards to reflect changes
+        totalCollectionValue.setText(String.format("%.0f", collection.getTotalValue()));
         pokemonCardContainer.getChildren().clear();
         ArrayList<Card> cards = collection.getCards();
         for (int i = 0; i < cards.size(); i++) { // adding nodes for each card
@@ -294,6 +303,7 @@ public class CollectionController {
 
         // reloads collection.fxml with newly added card in collection
         CardCollection collection = MainApplication.user.getCollection(collectionName);
+        totalCollectionValue.setText(String.format("%.0f", collection.getTotalValue()));
         pokemonCardContainer.getChildren().clear();
         ArrayList<Card> cards = collection.getCards();
         for (int i = 0; i < cards.size(); i++) { // adding nodes for each card
@@ -319,6 +329,7 @@ public class CollectionController {
         collection.removeCardByName(cardName);
 
         // reloads collection.fxml with newly added card in collection
+        totalCollectionValue.setText(String.format("%.0f", collection.getTotalValue()));
         pokemonCardContainer.getChildren().clear();
         cards = collection.getCards();
         for (int i = 0; i < cards.size(); i++) { // adding nodes for each card
@@ -352,6 +363,7 @@ public class CollectionController {
         }
 
         // reloads collection.fxml with newly added card in collection
+        totalCollectionValue.setText(String.format("%.0f", collection.getTotalValue()));
         pokemonCardContainer.getChildren().clear();
         cards = collection.getCards();
         for (int i = 0; i < cards.size(); i++) { // adding nodes for each card

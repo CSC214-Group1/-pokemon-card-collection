@@ -58,8 +58,7 @@
                 <VBox prefWidth="390.0" spacing="-4.0">
                     <HBox alignment="CENTER_LEFT">
                         <Label styleClass="currency-symbol" text="\$" />
-                        <Label styleClass="total-value" text="00" />
-                        <Label styleClass="cents" text=".00" />
+                        <Label fx:id="totalCollectionValue" styleClass="total-value" text="00" />
                     </HBox>
                     <Label styleClass="total-caption" text="TOTAL COLLECTION VALUE" />
                 </VBox>
