@@ -46,24 +46,34 @@ public class CollectionController {
         // condition, cost, rarity, {false}, {1}, types, HP, ATK, DEF, SP_ATK, SP_DEF, SPD
         TextField condition = new TextField();
         Label conditionLabel = new Label("Condition");
+        condition.setPromptText("e.g., mint");
         TextField cost = new TextField();
         Label costLabel = new Label("Cost ($)");
+        cost.setPromptText("0");
         TextField rarity = new TextField();
         Label rarityLabel = new Label("Rarity (value)");
+        rarity.setPromptText("0");
         TextField types = new TextField();
         Label typesLabel = new Label("Types");
+        types.setPromptText("e.g., fire");
         TextField HP = new TextField();
         Label HP_Label = new Label("HP");
+        HP.setPromptText("0");
         TextField ATK = new TextField();
         Label ATK_Label = new Label("ATK");
+        ATK.setPromptText("0");
         TextField DEF = new TextField();
         Label DEF_Label = new Label("DEF");
+        DEF.setPromptText("0");
         TextField SP_ATK = new TextField();
         Label SP_ATK_Label = new Label("SP ATK");
+        SP_ATK.setPromptText("0");
         TextField SP_DEF = new TextField();
         Label SP_DEF_Label = new Label("SP DEF");
+        SP_DEF.setPromptText("0");
         TextField SPD = new TextField();
         Label SPD_Label = new Label("SPD");
+        SPD.setPromptText("0");
 
         box.getChildren().addAll(
                 conditionLabel, condition, costLabel, cost, rarityLabel,
@@ -78,16 +88,20 @@ public class CollectionController {
 
         dialog.showAndWait();
 
+        // Creating new card with default values if user types nothing
         return new Card(
-                condition.getText(), Integer.parseInt(cost.getText()), Double.parseDouble(rarity.getText()),
-                false, 1, pokemonName, new String[]{types.getText()},
+                condition.getText().isBlank() ? "normal" : condition.getText(),
+                Integer.parseInt(cost.getText().isBlank() ? "0" : cost.getText()),
+                Double.parseDouble(rarity.getText().isBlank() ? "0" : rarity.getText()),
+                false, 1, pokemonName,
+                new String[]{types.getText().isBlank() ? "N/A" : types.getText()},
                 new HashMap<>(){{
-                    put("HP", Integer.parseInt(HP.getText()));
-                    put("ATK", Integer.parseInt(ATK.getText()));
-                    put("DEF", Integer.parseInt(DEF.getText()));
-                    put("SP_ATK", Integer.parseInt(SP_ATK.getText()));
-                    put("SP_DEF", Integer.parseInt(SP_DEF.getText()));
-                    put("SPD", Integer.parseInt(SPD.getText()));
+                    put("HP", Integer.parseInt(HP.getText().isBlank() ? "0" : HP.getText()));
+                    put("ATK", Integer.parseInt(ATK.getText().isBlank() ? "0" : ATK.getText()));
+                    put("DEF", Integer.parseInt(DEF.getText().isBlank() ? "0" : DEF.getText()));
+                    put("SP_ATK", Integer.parseInt(SP_ATK.getText().isBlank() ? "0" : SP_ATK.getText()));
+                    put("SP_DEF", Integer.parseInt(SP_DEF.getText().isBlank() ? "0" : SP_DEF.getText()));
+                    put("SPD", Integer.parseInt(SPD.getText().isBlank() ? "0" : SPD.getText()));
                 }}
         );
     }
@@ -105,7 +119,6 @@ public class CollectionController {
         return result.orElse(null);
     }
 
-    // TODO: Change image file, so it reflects ID of selected pokemon
     private VBox displayCard(String pokemonName, String[] pokeTypes, HashMap<String, Integer> pokeStats) throws FileNotFoundException {
         VBox card = new VBox(8);
         card.getStyleClass().add("pokemon-card");
@@ -114,7 +127,9 @@ public class CollectionController {
         name.getStyleClass().add("pokemon-name");
         VBox.setMargin(name, new Insets(20, 0, 0, 0));
 
-        FileInputStream url = new FileInputStream("src/main/resources/com/example/pokemon_manager/database/pokedex/006.png");
+        PokemonDatabase database = new PokemonDatabase();
+        int pokemonID = database.getPokemonID(pokemonName);
+        FileInputStream url = new FileInputStream("src/main/resources/com/example/pokemon_manager/database/pokedex/" + pokemonID + ".png");
         ImageView image = new ImageView(new Image(url));
         image.setFitHeight(76);
         image.setFitWidth(100);
@@ -217,7 +232,9 @@ public class CollectionController {
         PokemonDatabase database = new PokemonDatabase();
         String searchQuery = getUserInput("Add Card", "Search card name:");
         String selection = getUserSelection("Selection", "Select", database.searchNames(searchQuery));
-        String collectionName = getUserSelection("Select Collection", "Select a collection", MainApplication.user.getCollectionNames());
+        // use selection to find ID
+        String collectionName = MainApplication.user.getCurrentCollection();
+        selectCollectionBtn.setText(collectionName + " *");
         MainApplication.user.getCollection(collectionName).addCard(getCardInput("Add Card", selection));
 
         // reloads collection.fxml with newly added card in collection

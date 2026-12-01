@@ -92,7 +92,7 @@
                      <Label styleClass="pokemon-name" text="N/A" />
                      <ImageView fitHeight="76.0" fitWidth="100.0" preserveRatio="true" smooth="true">
                          <image>
-                             <Image url="@database/pokedex/025.png" />
+                             <Image url="@database/pokedex/25.png" />
                          </image>
                      </ImageView>
                      <Label styleClass="type-label" text="N/A" />

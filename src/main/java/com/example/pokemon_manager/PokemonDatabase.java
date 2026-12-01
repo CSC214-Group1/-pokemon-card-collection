@@ -1,11 +1,13 @@
 package com.example.pokemon_manager;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Scanner;
 
 // the pre smade list of pokemon names users pick from
 public class PokemonDatabase {
     private ArrayList<String> pokemonNames = new ArrayList<>();
+    private HashMap<String, Integer> pokemonNamesWithID = new HashMap<>();
 
     // loads the names from pokedex.json
     public PokemonDatabase() {
@@ -16,16 +18,22 @@ public class PokemonDatabase {
         }
 
         Scanner scanner = new Scanner(file, "UTF-8");
+        int id = 1;
         while (scanner.hasNextLine()) {
             String line = scanner.nextLine();
             if (line.contains("\"english\"")) {
                 String name = line.split("\"")[3]; 
                 pokemonNames.add(name);
-                // turn to hashmap and add corres IDs
+
+                // Adding hashmap version to allow ID lookups... may need to refactor in the future
+                pokemonNamesWithID.put(name, id);
+                id = id + 1;
             }
         }
         scanner.close();
     }
+
+    public int getPokemonID(String pokemonName) { return pokemonNamesWithID.get(pokemonName); }
 
     public ArrayList<String> getAllNames() { return pokemonNames; }
 
