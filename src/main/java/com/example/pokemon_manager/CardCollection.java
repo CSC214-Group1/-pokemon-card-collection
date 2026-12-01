@@ -29,6 +29,16 @@ public class CardCollection implements Collection {
         }
     }
 
+    // removing card from collection via name search
+    public void removeCardByName(String name) {
+        for (int i = 0; i < cards.size(); i++) {
+            if (cards.get(i).getName().equals(name)) {
+                cards.remove(i);
+                return; // ends loop once it finds & removes the card
+            }
+        }
+    }
+
     // e.g., can change/set attributes of cards
     public void updateCard(Card card, Card newCard) {
         for (int i = 0; i < cards.size(); i++) {

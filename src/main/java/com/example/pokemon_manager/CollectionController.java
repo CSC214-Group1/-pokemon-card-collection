@@ -249,8 +249,28 @@ public class CollectionController {
     }
 
     @FXML
-    protected void onDeleteCardBtnClick() {
+    protected void onDeleteCardBtnClick() throws IOException {
+        CardCollection collection = MainApplication.user.getCollection(MainApplication.user.getCurrentCollection());
+        ArrayList<Card> cards = collection.getCards();
 
+        // Prompt for name of card to delete
+        ArrayList<String> cardNames = new ArrayList<>();
+        for (int i = 0; i < cards.size(); i++)
+            cardNames.add(cards.get(i).getName());
+
+        String cardName = getUserSelection("Delete Card", "Select Card", cardNames);
+
+        // Removing card
+        collection.removeCardByName(cardName);
+
+        // reloads collection.fxml with newly added card in collection
+        pokemonCardContainer.getChildren().clear();
+        cards = collection.getCards();
+        for (int i = 0; i < cards.size(); i++) { // adding nodes for each card
+            pokemonCardContainer.getChildren().add(displayCard(
+                    cards.get(i).getName(), cards.get(i).getType(), cards.get(i).getStats()
+            ));
+        }
     }
 
     @FXML
