@@ -209,6 +209,8 @@ public class CollectionController {
         MainApplication.user.deleteCollection(selection);
 
         // re-load page
+        selectCollectionBtn.setText("Select Collection");
+        pokemonCardContainer.getChildren().clear();
     }
 
     @FXML
@@ -228,8 +230,20 @@ public class CollectionController {
             if (collections.get(i).getName().equals(selection))
                 collections.get(i).setName(newName);
         }
+        MainApplication.user.setCurrentCollection(newName);
 
         // re-load page
+        String currentCollection = MainApplication.user.getCurrentCollection();
+        CardCollection collection = MainApplication.user.getCollection(currentCollection);
+        selectCollectionBtn.setText(MainApplication.user.getCurrentCollection() + " *");
+
+        pokemonCardContainer.getChildren().clear();
+        ArrayList<Card> cards = collection.getCards();
+        for (int i = 0; i < cards.size(); i++) { // adding nodes for each card
+            pokemonCardContainer.getChildren().add(displayCard(
+                    cards.get(i).getName(), cards.get(i).getType(), cards.get(i).getStats()
+            ));
+        }
     }
 
 
