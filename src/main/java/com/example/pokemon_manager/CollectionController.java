@@ -214,8 +214,22 @@ public class CollectionController {
     @FXML
     protected void onUpdateCollectionBtnClick(ActionEvent event) throws IOException {
         // Will show a selection menu of collections from User.java
+        ArrayList<CardCollection> collections = MainApplication.user.getCollections();
+        ArrayList<String> collectionNames = new ArrayList<>();
+        for (int i = 0; i < collections.size(); i++)
+            collectionNames.add(collections.get(i).getName());
+
         // When user selects one, prompt for a new collection name
+        String selection = getUserSelection("Update Collection", "Select Collection", collectionNames);
+        String newName = getUserInput("Update Collection", "Enter new name");
+
         // Then, it will update on User.java's collection
+        for (int i = 0; i < collections.size(); i++) {
+            if (collections.get(i).getName().equals(selection))
+                collections.get(i).setName(newName);
+        }
+
+        // re-load page
     }
 
 

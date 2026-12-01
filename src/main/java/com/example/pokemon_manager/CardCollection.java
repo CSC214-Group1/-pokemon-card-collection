@@ -13,6 +13,7 @@ public class CardCollection implements Collection {
     }
 
     public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
 
     // adding card to collection
     public void addCard(Card card) {
