@@ -34,7 +34,7 @@
                         <!-- Benefits list -->
                         <VBox spacing="12.0" styleClass="benefits-list">
                             <Label styleClass="purchase-text" text="•  Lifetime Updates" />
-                            <Label styleClass="purchase-text" text="•  Infinite Pokemon Collections" />
+                            <Label styleClass="purchase-text" text="•  Cloud Storage" />
                             <Label styleClass="purchase-text" text="•  Access to Technical Support" />
                         </VBox>
                     </VBox>
@@ -73,7 +73,7 @@
                     </HBox>
 
                     <!-- Purchase -->
-                    <Button maxWidth="Infinity" onAction="#onPurchaseBtnClick" styleClass="login-button" text="Purchase" />
+                    <Button maxWidth="Infinity" onAction="#onPurchaseBtnClick" styleClass="login-button" text="Purchase for $25" />
                 </VBox>
             </HBox>
 

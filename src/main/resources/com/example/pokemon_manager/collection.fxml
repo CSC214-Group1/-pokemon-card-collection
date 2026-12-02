@@ -23,13 +23,13 @@
             </padding>
 
             <!-- Profile Picture -->
-            <ImageView fitHeight="76.0" fitWidth="100.0" preserveRatio="true" smooth="true">
+            <ImageView fx:id="profilePictureImage" fitHeight="76.0" fitWidth="100.0" preserveRatio="true" smooth="true">
                 <image>
                     <Image url="@database/profile.png" />
                 </image>
             </ImageView>
 
-            <Label styleClass="profile-name" text="Ash Ketchum" />
+            <Label fx:id="usernameLabel" styleClass="profile-name" text="Collector" />
 
             <Region maxHeight="100.0" minHeight="100.0" prefHeight="100.0" />
 

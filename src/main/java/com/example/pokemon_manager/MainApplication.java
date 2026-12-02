@@ -11,7 +11,7 @@ import java.io.IOException;
 import java.util.Map;
 
 public class MainApplication extends Application {
-    protected static User user = new User("Ash", "Pikachu123");
+    protected static User user = new User("Collector", "collector123");
     private static String selectedTheme = "Dark";
 
     private static final Map<String, String> THEMES = Map.of(

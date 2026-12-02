@@ -28,7 +28,7 @@
                     <!-- Username -->
                     <VBox spacing="4.0">
                         <Label styleClass="login-field-label" text="Username" />
-                        <TextField promptText="Enter your username" styleClass="login-field" />
+                        <TextField fx:id="usernameTextField" promptText="Enter your username" styleClass="login-field" />
                     </VBox>
 
                     <!-- Password -->

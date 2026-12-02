@@ -30,6 +30,12 @@ public class CollectionController {
     @FXML
     private Label totalCollectionValue;
 
+    @FXML
+    private Label usernameLabel;
+
+    @FXML
+    private ImageView profilePictureImage;
+
     protected String getUserInput(String name, String prompt) {
         TextInputDialog dialog = new TextInputDialog();
 
@@ -169,7 +175,11 @@ public class CollectionController {
     }
 
     @FXML
-    protected void initialize() {
+    protected void initialize() throws FileNotFoundException {
+        usernameLabel.setText(MainApplication.user.getUsername());
+        FileInputStream url = new FileInputStream(MainApplication.user.getProfilePicturePath());
+        profilePictureImage.setImage(new Image(url));
+
         // if user has selected a collection, the button will show this
         if (MainApplication.user.isHasSelectedCollection())
             selectCollectionBtn.setText(MainApplication.user.getCurrentCollection() + " *");

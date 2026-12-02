@@ -18,7 +18,7 @@ public class User {
         this.username = username;
         this.password = password;
         this.bio = "";
-        this.profilePicturePath = "";
+        this.profilePicturePath = "src/main/resources/com/example/pokemon_manager/profiles/Ash.png";
         this.hasSelectedCollection = false;
 
         // TODO: persistent saving
@@ -78,6 +78,7 @@ public class User {
 
     // getters/setters
     public String getUsername() { return username; }
+    public void setUsername(String username) { this.username = username; }
     public String getBio() { return bio; }
     public void setBio(String bio) { this.bio = bio; }
     public String getProfilePicturePath() { return profilePicturePath; }
